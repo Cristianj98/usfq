@@ -14,27 +14,46 @@ export default function MicrosoftAuth() {
   }
 
   return (
-    <main className="ms-screen d-flex align-items-center justify-content-center px-3">
-      <div className="ms-card">
-        <div className="ms-card-logo">
-          <MicrosoftLogo />
-        </div>
-        <h1 className="ms-card-title">Selección de la cuenta</h1>
-        <button
-          type="button"
-          className="ms-account"
-          onClick={() => navigate("/sharepoint", { replace: true })}
-        >
-          <span className="ms-account-avatar">{studentData.iniciales}</span>
-          <span className="ms-account-info">
-            <span className="ms-account-name">{studentData.nombre}</span>
-            <span className="ms-account-email">{email}</span>
-          </span>
-          <i className="fa-solid fa-chevron-right ms-account-chevron" aria-hidden="true"></i>
-        </button>
-        <button type="button" className="ms-other" onClick={handleOtherAccount}>
-          Usar otra cuenta
-        </button>
+    <main className="ms-screen ms-screen--account">
+      <div className="ms-band" aria-hidden="true">
+        <span className="ms-band-text">REGISTRA TU CUENTA USFQ</span>
+      </div>
+
+      <div className="ms-pane">
+        <section className="ms-card" aria-labelledby="ms-title">
+          <div className="ms-card-logo">
+            <MicrosoftLogo />
+          </div>
+          <h1 className="ms-card-title" id="ms-title">
+            Selección de la cuenta
+          </h1>
+
+          <button
+            type="button"
+            className="ms-account"
+            onClick={() => navigate("/sharepoint", { replace: true })}
+          >
+            <span className="ms-account-avatar">{studentData.iniciales}</span>
+            <span className="ms-account-info">
+              <span className="ms-account-name">{studentData.nombre}</span>
+              <span className="ms-account-email">{email}</span>
+            </span>
+            <i className="fa-solid fa-chevron-right ms-account-chevron" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" className="ms-other" onClick={handleOtherAccount}>
+            Usar otra cuenta
+          </button>
+
+          <footer className="ms-footer">
+            <a href="#" onClick={(e) => e.preventDefault()}>
+              Términos de uso
+            </a>
+            <a href="#" onClick={(e) => e.preventDefault()}>
+              Privacidad y cookies
+            </a>
+          </footer>
+        </section>
       </div>
     </main>
   );

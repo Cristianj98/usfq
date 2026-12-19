@@ -51,44 +51,191 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-/* ---------- Microsoft account selection (/auth/microsoft) ---------- */
+/* ---------- Microsoft sign-in (/login) and account picker (/auth/microsoft) ---------- */
 
 .ms-screen {
   min-height: 100vh;
   background-color: #f2f2f2;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Session-bound USFQ banner image is replaced by a clean red panel. */
+.ms-banner,
+.ms-band {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), transparent 45%),
+    linear-gradient(150deg, #e11b22 0%, #a3141a 60%, #6d0d11 100%);
+  color: #ffffff;
+}
+
+.ms-banner-mark {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.ms-banner-tag,
+.ms-band-text {
+  max-width: 320px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.ms-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
 }
 
 .ms-card {
   width: 100%;
   max-width: 440px;
   background-color: #ffffff;
-  border: 1px solid #e5e5e5;
   border-radius: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  padding: 26px 30px 24px;
+  box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.12);
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
 }
 
 .ms-card-logo {
-  display: flex;
+  margin-bottom: 8px;
 }
 
 .ms-card-title {
-  margin: 18px 0 16px;
   font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.33;
   color: #1b1a19;
+  margin: 20px 0 16px;
 }
+
+.ms-input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #8c8c8c;
+  border-radius: 0;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #1b1a19;
+  outline: none;
+}
+
+.ms-input:focus {
+  border-color: #0067b8;
+}
+
+.ms-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #a4262c;
+}
+
+.ms-link-row {
+  margin: 16px 0 0;
+}
+
+.ms-link {
+  font-size: 13px;
+  color: #0067b8;
+  text-decoration: none;
+}
+
+.ms-link:hover {
+  text-decoration: underline;
+}
+
+.ms-primary {
+  margin-top: 16px;
+  min-width: 108px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 2px;
+  background-color: #0067b8;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.ms-primary:hover {
+  background-color: #005a9e;
+}
+
+.ms-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  border-bottom: 1px solid #8c8c8c;
+  margin-bottom: 4px;
+}
+
+.ms-identity-back {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #0067b8;
+}
+
+.ms-identity-back:hover {
+  background-color: #f3f2f1;
+}
+
+.ms-identity-email {
+  font-size: 13px;
+  color: #1b1a19;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-footer {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.ms-footer a {
+  font-size: 12px;
+  color: #5e5e5e;
+  text-decoration: none;
+}
+
+.ms-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Account selection */
 
 .ms-account {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
+  border: 1px solid #8c8c8c;
+  background: #ffffff;
+  padding: 8px 12px;
   text-align: left;
-  background-color: #ffffff;
-  border: 1px solid #d1d1d1;
-  border-radius: 2px;
-  padding: 14px 16px;
 }
 
 .ms-account:hover {
@@ -100,57 +247,55 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #5e5e5e;
+  background-color: #0f6cbd;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
 .ms-account-info {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
 
 .ms-account-name {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 15px;
   color: #1b1a19;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ms-account-email {
-  font-size: 0.85rem;
+  font-size: 12px;
   color: #605e5c;
-  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ms-account-chevron {
-  margin-left: auto;
   color: #605e5c;
-  font-size: 0.8rem;
 }
 
 .ms-other {
-  margin-top: 18px;
-  padding: 0;
+  margin-top: 16px;
   border: 0;
-  background: none;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
   color: #0067b8;
-  font-size: 0.9rem;
+  text-align: left;
 }
 
 .ms-other:hover {
   color: #004578;
   text-decoration: underline;
-}
-
-
-@media (max-width: 576px) {
-  .ms-card {
-    padding: 22px 20px;
-  }
 }
 
 /* ---------- Shared SharePoint shell (/sharepoint, /dragonspace) ---------- */
@@ -1331,5 +1476,18 @@ body {
 
   .bd-modal-actions {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .ms-banner,
+  .ms-band {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ms-card {
+    padding: 28px 22px;
   }
 }
