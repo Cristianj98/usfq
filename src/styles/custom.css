@@ -3,9 +3,12 @@ body {
   color: #212529;
 }
 
-.bg-negro-escamas {
+.navbar.bg-negro-escamas {
   background-color: #111111 !important;
-  background-image: none;
+  background-image: url("/escamas.jpg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
   border: 0;
   box-shadow: none;
 }
