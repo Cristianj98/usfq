@@ -5,72 +5,172 @@ import { studentData } from "../data/studentData";
 
 const COPYRIGHT =
   "© 2013-2025 Ellucian Company L.P. y sus afiliados. Todos los derechos reservados.";
+const EVALUATION_URL = "https://prodselfservice.usfq.edu.ec/ssomanager/c/SSB";
 
-const tools = [
-  { id: "idioma", label: "Configuración de idioma", icon: "fa-solid fa-language" },
-  { id: "acerca", label: "Acerca de", icon: "fa-solid fa-circle-info" },
-  { id: "atajos", label: "Atajos del teclado", icon: "fa-solid fa-keyboard" },
-];
-
-const tiles = [
+const academicServices = [
   {
-    id: "kardex",
-    icon: "fa-solid fa-graduation-cap",
-    title: "Trabajo del curso / Kárdex Académico",
-    description:
-      "Consulte calificaciones, notas parciales y avance académico (Kárdex).",
-    route: "/kardex",
-    featured: true,
+    id: "evaluaciones",
+    titulo: "Evaluaciones",
+    items: [
+      { id: "eval-docente", label: "Evaluación Docente", accion: "evaluacion" },
+    ],
   },
   {
-    id: "transcript",
-    icon: "fa-solid fa-file-lines",
-    title: "Histórico académico (Transcript)",
-    description: "Consulte el histórico académico de esta demostración.",
-  },
-  {
-    id: "perfil",
-    icon: "fa-solid fa-user",
-    title: "Perfil del alumno",
-    description: `Colegio: ${studentData.colegio}. Carrera: ${studentData.carrera}. Campus: ${studentData.campus}. Estatus: ${studentData.estatus}.`,
-  },
-  {
-    id: "inscripcion",
-    icon: "fa-solid fa-calendar-check",
-    title: "Inscripción y horario",
-    description: "Revise su inscripción y horario de clases (demostración).",
-  },
-  {
-    id: "cuenta",
-    icon: "fa-solid fa-credit-card",
-    title: "Cuenta estudiantil / Pagos",
-    description: "Consulte saldos y pagos de la cuenta estudiantil (demostración).",
-  },
-  {
-    id: "ayuda",
-    icon: "fa-solid fa-hand-holding-dollar",
-    title: "Ayuda financiera",
-    description: "Revise becas y ayudas financieras (demostración).",
-  },
-  {
-    id: "tramites",
-    icon: "fa-solid fa-file-signature",
-    title: "Trámites y solicitudes",
-    description: "Gestione trámites y solicitudes estudiantiles (demostración).",
+    id: "registro",
+    titulo: "Registro de Materias",
+    items: [
+      {
+        id: "guia",
+        label: "Guía",
+        href: "https://www4.usfq.edu.ec/mysite/registro/registro.html",
+      },
+      {
+        id: "registrar",
+        label: "Registrar Materias",
+        href: "https://prodregistration.usfq.edu.ec/StudentRegistrationSsb",
+      },
+      {
+        id: "horario",
+        label: "Ver Horario de Clases",
+        href: "https://reportesbanner.usfq.edu.ec/",
+      },
+      { id: "calificaciones", label: "Ver Calificaciones" },
+      {
+        id: "progreso",
+        label: "Progreso en 1ra y 2da Carrera",
+        href: "https://kardex-registro.usfq.edu.ec/login/capp",
+      },
+      { id: "kardex", label: "Kárdex Académico", accion: "kardex" },
+      { id: "estado-cuenta", label: "Estado de Cuenta" },
+    ],
   },
 ];
 
-function preventNavigation(event) {
-  event.preventDefault();
+const requestServices = [
+  {
+    id: "graduacion",
+    titulo: "Proceso de Graduación",
+    items: [
+      {
+        id: "instructivo",
+        label: "Instructivo – Primer Semestre 2026/2027",
+        href: "https://estudusfqedu.sharepoint.com/sites/oficina-registro/SitePages/CollabHome.aspx",
+      },
+      {
+        id: "solicitud",
+        label: "Solicitud de Graduación",
+        href: "https://reportesbanner.usfq.edu.ec/graduationa/id=1B02D016-0EA0-4538-8C2B-2B0971C39368",
+      },
+      {
+        id: "perfil-alumni",
+        label: "Perfil Alumni",
+        href: "https://formulario-alumni.usfq.edu.ec/login",
+      },
+      {
+        id: "checks",
+        label: "Revisar Checks Graduación",
+        href: "https://reportesbanner.usfq.edu.ec/graduationb/datablock=1813&runbar=true",
+      },
+    ],
+  },
+];
+
+const shortcuts = [
+  { tecla: "Alt+M", desc: "Menú de Banner" },
+  { tecla: "Alt+N", desc: "Notificaciones" },
+  { tecla: "Alt+P", desc: "Perfil" },
+  { tecla: "Alt+L", desc: "Herramientas" },
+];
+
+const CONSENT_KEY = "usfq_banner_consent_seen";
+
+function ServiceLink({ item, onAction }) {
+  if (item.accion) {
+    return (
+      <button
+        type="button"
+        className="bd-service-link bd-service-link--button"
+        onClick={() => onAction(item)}
+      >
+        {item.label}
+      </button>
+    );
+  }
+  if (item.href) {
+    return (
+      <a
+        className="bd-service-link"
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {item.label}
+      </a>
+    );
+  }
+  // Relative links from the capture would resolve inside the SPA, so they stay
+  // visual instead of navigating to a broken route.
+  return (
+    <button type="button" className="bd-service-link bd-service-link--button">
+      {item.label}
+    </button>
+  );
+}
+
+function Modal({ title, children, footer, onClose, small = false }) {
+  return (
+    <div
+      className="bd-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        className={`bd-modal${small ? " bd-modal--small" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
+        <div className="bd-modal-head">
+          <h2 className="bd-modal-title">{title}</h2>
+          <button
+            type="button"
+            className="bd-modal-close"
+            aria-label="Cerrar"
+            onClick={onClose}
+          >
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div className="bd-modal-body">{children}</div>
+        {footer ? <div className="bd-modal-footer">{footer}</div> : null}
+      </div>
+    </div>
+  );
 }
 
 export default function Dashboard() {
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const [consentOpen, setConsentOpen] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [userOpen, setUserOpen] = useState(false);
   const [toolModal, setToolModal] = useState(null);
+  const [evaluationOpen, setEvaluationOpen] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(
+    () => typeof sessionStorage !== "undefined"
+      ? sessionStorage.getItem(CONSENT_KEY) !== "1"
+      : true,
+  );
+
+  function dismissConsent() {
+    try {
+      sessionStorage.setItem(CONSENT_KEY, "1");
+    } catch {
+      /* storage unavailable: the modal simply reopens next load */
+    }
+    setConsentOpen(false);
+  }
 
   function handleLogout() {
     logout();
@@ -79,33 +179,57 @@ export default function Dashboard() {
 
   function openTool(id) {
     setToolsOpen(false);
+    setUserOpen(false);
     setToolModal(id);
   }
 
+  function handleAction(item) {
+    if (item.accion === "kardex") {
+      navigate("/kardex");
+      return;
+    }
+    if (item.accion === "evaluacion") {
+      setEvaluationOpen(true);
+    }
+  }
+
+  function closeMenus() {
+    setMenuOpen(false);
+    setToolsOpen(false);
+    setUserOpen(false);
+  }
+
   return (
-    <div className="bd-screen">
-      <header className="bd-header">
+    <div className="bd-screen" onClick={closeMenus}>
+      <header className="bd-header" onClick={(event) => event.stopPropagation()}>
         <div className="bd-header-left">
           <button
             type="button"
             className="bd-icon-btn"
-            aria-label="Menú de Banner"
-            title="Menú de Banner"
+            aria-label="Menú de Banner. La tecla de atajo es Alt+M"
+            title="Menú de Banner Alt+M"
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <i className="fa-solid fa-bars" aria-hidden="true"></i>
+            <span>Banner</span>
           </button>
           <button
             type="button"
             className="bd-brand"
+            aria-label="Inicio"
+            title="Inicio"
             onClick={() => navigate("/usfq/dashboard")}
           >
             <i className="fa-solid fa-house" aria-hidden="true"></i>
-            <span>USFQ</span>
           </button>
-          <div className="bd-context">
-            <span className="bd-context-title">Autoservicio de Banner</span>
-            <span className="bd-breadcrumb">Alumno</span>
-          </div>
+          {menuOpen ? (
+            <div className="bd-dropdown-menu bd-dropdown-menu--left">
+              <button type="button" className="bd-dropdown-item" onClick={() => setMenuOpen(false)}>
+                <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                Banner
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="bd-header-right">
@@ -113,50 +237,57 @@ export default function Dashboard() {
             <button
               type="button"
               className="bd-header-btn"
+              aria-label="Herramientas. El atajo es Alt+L"
+              title="Herramientas Alt+L"
               onClick={() => {
                 setToolsOpen((open) => !open);
-                setProfileOpen(false);
+                setUserOpen(false);
               }}
             >
               <i className="fa-solid fa-gear" aria-hidden="true"></i>
-              <span className="bd-header-btn-label">Herramientas</span>
             </button>
             {toolsOpen ? (
               <div className="bd-dropdown-menu">
-                {tools.map((tool) => (
-                  <button
-                    key={tool.id}
-                    type="button"
-                    className="bd-dropdown-item"
-                    onClick={() => openTool(tool.id)}
-                  >
-                    <i className={tool.icon} aria-hidden="true"></i>
-                    {tool.label}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  className="bd-dropdown-item"
+                  onClick={() => openTool("idioma")}
+                >
+                  Configuración de idioma
+                </button>
+                <button
+                  type="button"
+                  className="bd-dropdown-item"
+                  onClick={() => openTool("acerca")}
+                >
+                  Acerca de
+                </button>
+                <button
+                  type="button"
+                  className="bd-dropdown-item"
+                  onClick={() => openTool("atajos")}
+                >
+                  Atajos del teclado
+                </button>
               </div>
             ) : null}
           </div>
-
-          <span className="bd-header-btn bd-bell" title="Notificaciones">
-            <i className="fa-solid fa-bell" aria-hidden="true"></i>
-            <span className="bd-badge">0</span>
-          </span>
 
           <div className="bd-dropdown">
             <button
               type="button"
               className="bd-header-btn"
+              aria-label="Perfil. El atajo es Alt+P"
+              title="Perfil Alt+P"
               onClick={() => {
-                setProfileOpen((open) => !open);
+                setUserOpen((open) => !open);
                 setToolsOpen(false);
               }}
             >
               <i className="fa-solid fa-user" aria-hidden="true"></i>
-              <span className="bd-header-btn-label">{studentData.nombre}</span>
             </button>
-            {profileOpen ? (
-              <div className="bd-dropdown-menu">
+            {userOpen ? (
+              <div className="bd-dropdown-menu bd-dropdown-menu--right">
                 <div className="bd-dropdown-profile-name">
                   {studentData.nombre}
                 </div>
@@ -174,153 +305,243 @@ export default function Dashboard() {
               </div>
             ) : null}
           </div>
+
+          <span className="bd-username">{studentData.nombre}</span>
+
+          <span
+            className="bd-bell"
+            title="Notificaciones Alt+N"
+            aria-label="0 Notificaciones"
+          >
+            <i className="fa-solid fa-bell" aria-hidden="true"></i>
+            <span className="bd-badge">0</span>
+          </span>
         </div>
       </header>
 
       <main className="bd-main">
-        <h1 className="bd-page-title">Tablero de servicios para alumnos</h1>
-        <div className="bd-tiles">
-          {tiles.map((tile) => (
-            <article
-              key={tile.id}
-              className={`bd-tile${tile.featured ? " bd-tile--featured" : ""}`}
-            >
-              <i
-                className={`${tile.icon} bd-tile-icon`}
-                aria-hidden="true"
-              ></i>
-              <h2 className="bd-tile-title">{tile.title}</h2>
-              <p className="bd-tile-desc">{tile.description}</p>
-              <button
-                type="button"
-                className="bd-tile-open"
-                onClick={tile.route ? () => navigate(tile.route) : undefined}
-              >
-                Abrir
-              </button>
-            </article>
-          ))}
+        <h1 className="bd-page-title">Servicios para Estudiantes</h1>
+
+        <div className="bd-greeting">
+          <span className="bd-photo" aria-hidden="true">
+            <i className="fa-solid fa-user"></i>
+          </span>
+          <p>
+            Hola {studentData.nombre},
+            <br />
+          </p>
+        </div>
+
+        <div className="bd-services">
+          <section className="bd-service-col">
+            <h2 className="bd-service-col-title">Servicios Académicos</h2>
+            {academicServices.map((group) => (
+              <div key={group.id} className="bd-service-group">
+                <h3>{group.titulo}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <ServiceLink item={item} onAction={handleAction} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          <section className="bd-service-col">
+            <h2 className="bd-service-col-title">Solicitudes</h2>
+            {requestServices.map((group) => (
+              <div key={group.id} className="bd-service-group">
+                <h3>{group.titulo}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <ServiceLink item={item} onAction={handleAction} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
         </div>
       </main>
 
-      <footer className="bd-footer">{COPYRIGHT}</footer>
+      <footer className="bd-footer">
+        © <span>2013-2025 Ellucian Company L.P. y sus afiliados.</span>{" "}
+        <span>Todos los derechos reservados.</span>
+      </footer>
 
       {consentOpen ? (
-        <div className="bd-overlay">
-          <div
-            className="bd-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="bd-consent-title"
-          >
-            <div className="bd-modal-body">
-              <h2 className="bd-modal-title" id="bd-consent-title">
-                Mejore su experiencia
-              </h2>
-              <p className="bd-modal-text">
-                Por favor indique si podemos utilizar análisis de terceros y
-                cookies no esenciales para mejorar su experiencia y sus
-                aplicaciones. Si está de acuerdo, los datos que recopilemos a
-                través de estas herramientas pueden ser almacenados y procesados
-                en cualquier país en el que Ellucian o sus subencargados tienen
-                instalaciones o personal, incluyendo EE. UU. Lea el aviso de
-                privacidad de Ellucian para obtener más información sobre las
-                cookies y los análisis.{" "}
-                <a href="#" className="bd-link" onClick={preventNavigation}>
-                  Aviso de privacidad de Ellucian
-                </a>
-              </p>
-            </div>
-            <div className="bd-modal-footer">
+        <Modal
+          title="Mejore su experiencia"
+          onClose={dismissConsent}
+          footer={
+            <>
               <span className="bd-modal-copyright">{COPYRIGHT}</span>
               <div className="bd-modal-actions">
                 <button
                   type="button"
                   className="bd-btn-secondary"
-                  onClick={() => setConsentOpen(false)}
+                  onClick={dismissConsent}
                 >
                   No, gracias
                 </button>
                 <button
                   type="button"
                   className="bd-btn-primary"
-                  onClick={() => setConsentOpen(false)}
+                  onClick={dismissConsent}
                 >
                   Acepto
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+        >
+          <p>
+            Por favor indique si podemos utilizar análisis de terceros y cookies
+            no esenciales para mejorar su experiencia y sus aplicaciones.
+            <br />
+            <br />
+            Si está de acuerdo, los datos que recopilemos a través de estas
+            herramientas pueden ser almacenados y procesados en cualquier país
+            en el que Ellucian o sus subencargados tienen instalaciones o
+            personal, incluyendo EE. UU.
+            <br />
+            <br />
+            Lea el aviso de privacidad de Ellucian para obtener más información
+            sobre las cookies y los análisis.{" "}
+            <a
+              className="bd-link"
+              href="https://www.ellucian.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Aviso de privacidad de Ellucian
+            </a>
+          </p>
+        </Modal>
       ) : null}
 
-      {toolModal ? (
-        <div
-          className="bd-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setToolModal(null);
-            }
-          }}
-        >
-          <div
-            className="bd-modal bd-modal--small"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div className="bd-modal-body">
-              {toolModal === "idioma" ? (
-                <>
-                  <h2 className="bd-modal-title">Configuración de idioma</h2>
-                  <label className="bd-field-label" htmlFor="bd-language">
-                    Idioma
-                  </label>
-                  <select
-                    id="bd-language"
-                    className="bd-select"
-                    defaultValue="es"
-                  >
-                    <option value="es">Español</option>
-                  </select>
-                </>
-              ) : null}
-              {toolModal === "atajos" ? (
-                <>
-                  <h2 className="bd-modal-title">Atajos del teclado</h2>
-                  <ul className="bd-shortcuts">
-                    <li>
-                      <kbd>Alt</kbd>+<kbd>1</kbd> inicio
-                    </li>
-                    <li>
-                      <kbd>Esc</kbd> cerrar
-                    </li>
-                    <li>
-                      <kbd>Enter</kbd> abrir
-                    </li>
-                  </ul>
-                </>
-              ) : null}
-              {toolModal === "acerca" ? (
-                <>
-                  <h2 className="bd-modal-title">Acerca de</h2>
-                  <p className="bd-modal-text">
-                    Esta es una demostración de Banner para USFQ y no es
-                    software oficial de Ellucian.
-                  </p>
-                </>
-              ) : null}
-            </div>
-            <div className="bd-modal-footer bd-modal-footer--single">
+      {toolModal === "idioma" ? (
+        <Modal
+          title="Configuración de idioma"
+          small
+          onClose={() => setToolModal(null)}
+          footer={
+            <div className="bd-modal-actions bd-modal-actions--end">
               <button
                 type="button"
                 className="bd-btn-primary"
                 onClick={() => setToolModal(null)}
               >
-                {toolModal === "idioma" ? "Guardar" : "Cerrar"}
+                Guardar
               </button>
             </div>
-          </div>
-        </div>
+          }
+        >
+          <label className="bd-field-label" htmlFor="bd-language">
+            Idioma
+          </label>
+          <select id="bd-language" className="bd-select" defaultValue="es">
+            <option value="es">Español</option>
+          </select>
+        </Modal>
+      ) : null}
+
+      {toolModal === "atajos" ? (
+        <Modal
+          title="Atajos del teclado"
+          small
+          onClose={() => setToolModal(null)}
+          footer={
+            <div className="bd-modal-actions bd-modal-actions--end">
+              <button
+                type="button"
+                className="bd-btn-primary"
+                onClick={() => setToolModal(null)}
+              >
+                Cerrar
+              </button>
+            </div>
+          }
+        >
+          <ul className="bd-shortcuts">
+            {shortcuts.map((shortcut) => (
+              <li key={shortcut.tecla}>
+                <kbd>{shortcut.tecla}</kbd> {shortcut.desc}
+              </li>
+            ))}
+          </ul>
+        </Modal>
+      ) : null}
+
+      {toolModal === "acerca" ? (
+        <Modal
+          title="Acerca de"
+          small
+          onClose={() => setToolModal(null)}
+          footer={
+            <div className="bd-modal-actions bd-modal-actions--end">
+              <button
+                type="button"
+                className="bd-btn-primary"
+                onClick={() => setToolModal(null)}
+              >
+                Cerrar
+              </button>
+            </div>
+          }
+        >
+          <p>
+            Autoservicio de Banner Student Self Service de la USFQ. Esta es una
+            demostración académica: los datos mostrados son de ejemplo y no
+            reemplazan el sistema oficial de Ellucian.
+          </p>
+        </Modal>
+      ) : null}
+
+      {evaluationOpen ? (
+        <Modal
+          title="Evaluación Docente"
+          onClose={() => setEvaluationOpen(false)}
+          footer={
+            <div className="bd-modal-actions bd-modal-actions--end">
+              <button
+                type="button"
+                className="bd-btn-secondary"
+                onClick={() => setEvaluationOpen(false)}
+              >
+                Cancelar
+              </button>
+              <a
+                className="bd-btn-primary"
+                href={EVALUATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setEvaluationOpen(false)}
+              >
+                Continuar
+              </a>
+            </div>
+          }
+        >
+          <p>
+            <strong>Instrucciones:</strong>
+          </p>
+          <p>
+            Por favor, responde cada pregunta de manera honesta y objetiva, en
+            función de tu experiencia durante el semestre. Toda la información
+            será tratada de manera anónima y confidencial, y se utilizará
+            únicamente para mejorar la calidad de la docencia.
+          </p>
+          <p>
+            <strong>
+              Recuerda siempre emplear un lenguaje apropiado y respetuoso en tus
+              comentarios sobre el profesor.
+            </strong>
+          </p>
+        </Modal>
       ) : null}
     </div>
   );
