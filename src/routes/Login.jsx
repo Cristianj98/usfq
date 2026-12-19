@@ -62,13 +62,6 @@ export default function Login() {
               Ingresar
             </button>
           </form>
-          <div className="border rounded p-3 mt-4 bg-light">
-            <p className="mb-2">
-              <strong>Credenciales de prueba</strong>
-            </p>
-            <p className="mb-1">Email: eimy.manya@estud.usfq.edu.ec</p>
-            <p className="mb-0">Password: 123456</p>
-          </div>
         </div>
       </div>
     </main>

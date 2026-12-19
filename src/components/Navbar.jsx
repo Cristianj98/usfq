@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { student } from "../data/kardexData";
 
 export default function Navbar() {
-  const { session, logout } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
+  const [logoFailed, setLogoFailed] = useState(false);
 
   function handleLogout() {
     logout();
@@ -15,14 +18,21 @@ export default function Navbar() {
       <nav className="navbar navbar-expand-lg navbar-dark bg-negro-escamas fixed-top">
         <div className="container-fluid">
           <a className="navbar-brand text-white">Kárdex Académico</a>
-          <div className="d-flex align-items-center">
+          <div className="d-flex">
             <span className="navbar-text text-white">
               <span className="d-none d-sm-inline-block">
-                Bienvenido, <b>{session?.nombre}</b>
+                Bienvenido, <b>{student.nombre}</b>
               </span>
-              <span className="navbar-avatar rounded-circle" aria-hidden="true">
-                <i className="fas fa-user"></i>
-              </span>
+              {logoFailed ? (
+                <i className="fas fa-user mx-1" aria-hidden="true"></i>
+              ) : (
+                <img
+                  src="/logo.png"
+                  className="img-fluid rounded-circle mx-1 user-photo"
+                  alt="Foto de usuario"
+                  onError={() => setLogoFailed(true)}
+                />
+              )}
               <button type="button" className="btn btn-sm btn-dark mx-1" onClick={handleLogout}>
                 <i className="fas fa-right-from-bracket"></i> Salir
               </button>

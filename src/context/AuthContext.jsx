@@ -1,12 +1,27 @@
 import { createContext, useContext, useMemo, useState } from "react";
 
 const SESSION_KEY = "usfq_session";
+const ACCESS_EMAIL = "mjbarona@estud.usfq.edu.ec";
+const ACCESS_PASSWORD = "SoCheLi090306majito%";
+const STUDENT_NAME = "María José Barona Marcial";
+const STUDENT_CODE = "00336816";
 const AuthContext = createContext(null);
 
 function readSession() {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed?.email) {
+      return null;
+    }
+    return {
+      ...parsed,
+      nombre: STUDENT_NAME,
+      codigo: STUDENT_CODE,
+    };
   } catch {
     return null;
   }
@@ -20,16 +35,15 @@ export function AuthProvider({ children }) {
       session,
       login(email, password) {
         const normalized = email.trim();
-        if (!normalized.toLowerCase().endsWith("@estud.usfq.edu.ec")) {
-          return "El correo debe terminar en @estud.usfq.edu.ec.";
-        }
-        if (password.length < 6) {
-          return "La contraseña debe tener al menos 6 caracteres.";
+        const emailMatches = normalized.toLowerCase() === ACCESS_EMAIL;
+        const passwordMatches = password === ACCESS_PASSWORD;
+        if (!emailMatches || !passwordMatches) {
+          return "Correo o contraseña incorrectos.";
         }
         const next = {
-          email: normalized,
-          nombre: "Eimy Saraleth Manya Urquizo",
-          codigo: "00336816",
+          email: ACCESS_EMAIL,
+          nombre: STUDENT_NAME,
+          codigo: STUDENT_CODE,
         };
         localStorage.setItem(SESSION_KEY, JSON.stringify(next));
         setSession(next);

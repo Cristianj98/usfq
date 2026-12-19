@@ -19,13 +19,6 @@ La app queda en `http://localhost:5173`.
 
 `vercel.json` reescribe las rutas del cliente a `index.html`, así `/login` y `/kardex` funcionan al recargar.
 
-## Credenciales demo
-
-- Email: `eimy.manya@estud.usfq.edu.ec`
-- Password: `123456`
-
-El correo tiene que terminar en `@estud.usfq.edu.ec` y la contraseña debe tener al menos 6 caracteres.
-
 ## Aviso
 
 Esta es una demo académica no oficial. Los datos salen de `reference.html`. No reemplaza el kárdex institucional.
