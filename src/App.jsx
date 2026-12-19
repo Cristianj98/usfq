@@ -1,0 +1,52 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import Login from "./routes/Login";
+import Kardex from "./routes/Kardex";
+
+function GuestOnly({ children }) {
+  const { session } = useAuth();
+  if (session) {
+    return <Navigate to="/kardex" replace />;
+  }
+  return children;
+}
+
+function RequireAuth({ children }) {
+  const { session } = useAuth();
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <GuestOnly>
+            <Navigate to="/login" replace />
+          </GuestOnly>
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <GuestOnly>
+            <Login />
+          </GuestOnly>
+        }
+      />
+      <Route
+        path="/kardex"
+        element={
+          <RequireAuth>
+            <Kardex />
+          </RequireAuth>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

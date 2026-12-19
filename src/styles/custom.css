@@ -1,0 +1,33 @@
+body {
+  background-color: #f4f6f8;
+  color: #212529;
+}
+
+.bg-negro-escamas {
+  background-color: #111;
+}
+
+.bgUsfq {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding-top: 70px;
+}
+
+.menu-gris {
+  background-color: #e9ecef;
+  min-height: 24px;
+}
+
+.login-screen {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.user-avatar {
+  font-size: 1.6rem;
+  vertical-align: middle;
+}
