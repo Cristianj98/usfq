@@ -53,4 +53,4 @@ All four tasks are done. Extraction found 83 course rows, 11 period blocks (2023
 None for the build. Deploy is a human step: push to GitHub and import the repo in Vercel.
 
 ## Commit
-Pending the work-unit commit on `feature/kardex-demo`.
+`7fe8f79c2ae4b5d166d7a3e026fa338a11ee725c` on `feature/kardex-demo`: `feat: add static USFQ kardex demo`.
