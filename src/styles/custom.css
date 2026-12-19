@@ -38,3 +38,117 @@ body {
 .nowrap {
   white-space: nowrap;
 }
+
+/* ============================================================
+   Portal walkthrough screens (Microsoft / SharePoint /
+   DragonSpace / Banner). Scoped so the kardex styles above
+   are never restyled by these selectors.
+   ============================================================ */
+
+.ms-screen,
+.sp-screen,
+.bd-screen {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Microsoft account selection (/auth/microsoft) ---------- */
+
+.ms-screen {
+  min-height: 100vh;
+  background-color: #f2f2f2;
+}
+
+.ms-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 26px 30px 24px;
+}
+
+.ms-card-logo {
+  display: flex;
+}
+
+.ms-card-title {
+  margin: 18px 0 16px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1b1a19;
+}
+
+.ms-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 2px;
+  padding: 14px 16px;
+}
+
+.ms-account:hover {
+  background-color: #f3f2f1;
+}
+
+.ms-account-avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #5e5e5e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ms-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ms-account-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1b1a19;
+}
+
+.ms-account-email {
+  font-size: 0.85rem;
+  color: #605e5c;
+  word-break: break-all;
+}
+
+.ms-account-chevron {
+  margin-left: auto;
+  color: #605e5c;
+  font-size: 0.8rem;
+}
+
+.ms-other {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0067b8;
+  font-size: 0.9rem;
+}
+
+.ms-other:hover {
+  color: #004578;
+  text-decoration: underline;
+}
+
+
+@media (max-width: 576px) {
+  .ms-card {
+    padding: 22px 20px;
+  }
+}

@@ -1,0 +1,41 @@
+import { useNavigate } from "react-router-dom";
+import MicrosoftLogo from "../components/MicrosoftLogo";
+import { useAuth } from "../context/AuthContext";
+import { studentData } from "../data/studentData";
+
+export default function MicrosoftAuth() {
+  const { session, logout } = useAuth();
+  const navigate = useNavigate();
+  const email = session?.email || studentData.correo;
+
+  function handleOtherAccount() {
+    logout();
+    navigate("/login", { replace: true });
+  }
+
+  return (
+    <main className="ms-screen d-flex align-items-center justify-content-center px-3">
+      <div className="ms-card">
+        <div className="ms-card-logo">
+          <MicrosoftLogo />
+        </div>
+        <h1 className="ms-card-title">Selección de la cuenta</h1>
+        <button
+          type="button"
+          className="ms-account"
+          onClick={() => navigate("/kardex", { replace: true })}
+        >
+          <span className="ms-account-avatar">{studentData.iniciales}</span>
+          <span className="ms-account-info">
+            <span className="ms-account-name">{studentData.nombre}</span>
+            <span className="ms-account-email">{email}</span>
+          </span>
+          <i className="fa-solid fa-chevron-right ms-account-chevron" aria-hidden="true"></i>
+        </button>
+        <button type="button" className="ms-other" onClick={handleOtherAccount}>
+          Usar otra cuenta
+        </button>
+      </div>
+    </main>
+  );
+}

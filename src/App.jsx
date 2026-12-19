@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import Login from "./routes/Login";
 import Kardex from "./routes/Kardex";
+import MicrosoftAuth from "./routes/MicrosoftAuth";
 
 function GuestOnly({ children }) {
   const { session } = useAuth();
@@ -36,6 +37,14 @@ export default function App() {
           <GuestOnly>
             <Login />
           </GuestOnly>
+        }
+      />
+      <Route
+        path="/auth/microsoft"
+        element={
+          <RequireAuth>
+            <MicrosoftAuth />
+          </RequireAuth>
         }
       />
       <Route

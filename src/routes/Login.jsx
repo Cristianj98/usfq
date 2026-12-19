@@ -16,7 +16,7 @@ export default function Login() {
       setError(message);
       return;
     }
-    navigate("/kardex", { replace: true });
+    navigate("/auth/microsoft", { replace: true });
   }
 
   return (
