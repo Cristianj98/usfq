@@ -1,4 +1,5 @@
 import { student } from "../data/kardexData";
+import { studentData } from "../data/studentData";
 
 export default function StudentInfo() {
   return (
@@ -20,20 +21,20 @@ export default function StudentInfo() {
             <strong>Nombre del Alumno:</strong>
           </div>
           <div className="col-md-8">
-            {student.nombre} [{student.codigo}]
+            {studentData.nombre} [{studentData.codigo}]
           </div>
         </div>
         <div className="row">
           <div className="col-md-4 text-end">
             <strong>Colegio:</strong>
           </div>
-          <div className="col-md-8">{student.colegio}</div>
+          <div className="col-md-8">{studentData.colegio}</div>
         </div>
         <div className="row">
           <div className="col-md-4 text-end">
             <strong>Carrera:</strong>
           </div>
-          <div className="col-md-8">{student.carrera}</div>
+          <div className="col-md-8">{studentData.carrera}</div>
         </div>
       </div>
       <div className="col-md-6">
@@ -41,13 +42,13 @@ export default function StudentInfo() {
           <div className="col-md-4 text-end">
             <strong>Campus:</strong>
           </div>
-          <div className="col-md-8">{student.campus}</div>
+          <div className="col-md-8">{studentData.campus}</div>
         </div>
         <div className="row">
           <div className="col-md-4 text-end">
             <strong>Estatus:</strong>
           </div>
-          <div className="col-md-8">{student.estatus}</div>
+          <div className="col-md-8">{studentData.estatus}</div>
         </div>
         <div className="row">
           <div className="col-md-4 text-end">

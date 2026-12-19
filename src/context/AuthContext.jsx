@@ -3,7 +3,7 @@ import { createContext, useContext, useMemo, useState } from "react";
 const SESSION_KEY = "usfq_session";
 const ACCESS_EMAIL = "mjbarona@estud.usfq.edu.ec";
 const ACCESS_PASSWORD = "SoCheLi090306majito%";
-const STUDENT_NAME = "María José Barona Marcial";
+const STUDENT_NAME = "María Jose Barona Marcial";
 const STUDENT_CODE = "00336816";
 const AuthContext = createContext(null);
 

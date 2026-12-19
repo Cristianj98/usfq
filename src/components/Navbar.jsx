@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { student } from "../data/kardexData";
+import { studentData } from "../data/studentData";
 
 export default function Navbar() {
   const { logout } = useAuth();
@@ -21,7 +21,7 @@ export default function Navbar() {
           <div className="d-flex">
             <span className="navbar-text text-white">
               <span className="d-none d-sm-inline-block">
-                Bienvenido, <b>{student.nombre}</b>
+                Bienvenido, <b>{studentData.nombre}</b>
               </span>
               {logoFailed ? (
                 <i className="fas fa-user mx-1" aria-hidden="true"></i>

@@ -1,7 +1,7 @@
 // Extracted from reference.html. Do not hand-edit grades.
 
 export const student = {
-  nombre: "María José Barona Marcial",
+  nombre: "María Jose Barona Marcial",
   codigo: "00336816",
   colegio: "Ciencias de la Salud",
   carrera: "ODONTOLOGÍA",
