@@ -5,6 +5,7 @@ import Kardex from "./routes/Kardex";
 import MicrosoftAuth from "./routes/MicrosoftAuth";
 import SharePoint from "./routes/SharePoint";
 import DragonSpace from "./routes/DragonSpace";
+import Dashboard from "./routes/Dashboard";
 
 function GuestOnly({ children }) {
   const { session } = useAuth();
@@ -62,6 +63,14 @@ export default function App() {
         element={
           <RequireAuth>
             <DragonSpace />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/usfq/dashboard"
+        element={
+          <RequireAuth>
+            <Dashboard />
           </RequireAuth>
         }
       />
