@@ -28,4 +28,4 @@ El correo tiene que terminar en `@estud.usfq.edu.ec` y la contraseña debe tener
 
 ## Aviso
 
-Esta es una demo académica no oficial. Los datos salen de `reference.html` y de las capturas curriculares incluidas en el proyecto. No reemplaza el kárdex institucional.
+Esta es una demo académica no oficial. Los datos salen de `reference.html`. No reemplaza el kárdex institucional.

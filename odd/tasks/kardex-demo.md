@@ -27,6 +27,7 @@ The demo has to look like the original light kardex and compile for a free Verce
 - [x] T2 Add the eight curriculum blocks in `src/data/curriculumScreensData.js`.
 - [x] T3 Scaffold Vite, routes, auth, and kardex views in the original light style.
 - [x] T4 Verify `npm run build` and record the result.
+- [x] T5 Apply the updated rules: original dark scale navbar, remove the curriculum tab, keep real kardex rows.
 
 ## Route
 Inline. The data had to be parsed from `reference.html`, and the acceptance gate was a verified build in the same turn. The runtime writer is background-only and could not close that gate.
@@ -44,6 +45,7 @@ All four tasks are done. Extraction found 83 course rows, 11 period blocks (2023
 ## Verification
 - `npm run build`: success, vite v6.4.6, 46 modules, no errors or warnings.
 - `npm run dev`: Vite ready at http://localhost:5173/ in 168 ms, then stopped.
+- T5 `npm run build`: success, vite v6.4.6, 44 modules, no errors or warnings.
 - Receipt-driven development is off globally, so no native review was started.
 
 ## Delivery

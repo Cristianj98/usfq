@@ -4,7 +4,6 @@ import StudentInfo from "../components/StudentInfo";
 import CoursesTable from "../components/CoursesTable";
 import SummaryTable, { ModalityTotals } from "../components/SummaryTable";
 import SemesterTracking from "../components/SemesterTracking";
-import CurriculumSemesterView from "../components/CurriculumSemesterView";
 import { summary } from "../data/kardexData";
 
 function formatNow() {
@@ -72,20 +71,6 @@ export default function Kardex() {
               Kardex Seguimiento Académico
             </button>
           </li>
-          <li className="nav-item" role="presentation">
-            <button
-              className="nav-link"
-              id="avance-tab"
-              data-bs-toggle="tab"
-              data-bs-target="#avance-tab-pane"
-              type="button"
-              role="tab"
-              aria-controls="avance-tab-pane"
-              aria-selected="false"
-            >
-              Avance Curricular por Semestre
-            </button>
-          </li>
         </ul>
         <div className="tab-content border border-top-0 rounded-bottom border-opacity-25 p-3" id="myTabContent">
           <div
@@ -109,16 +94,6 @@ export default function Kardex() {
           >
             <StudentInfo />
             <SemesterTracking />
-          </div>
-          <div
-            className="tab-pane fade"
-            id="avance-tab-pane"
-            role="tabpanel"
-            aria-labelledby="avance-tab"
-            tabIndex={0}
-          >
-            <StudentInfo />
-            <CurriculumSemesterView />
           </div>
         </div>
         <div className="text-end my-5">Fecha | hora actual: {timestamp}</div>
