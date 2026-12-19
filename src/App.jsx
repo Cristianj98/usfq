@@ -3,11 +3,12 @@ import { useAuth } from "./context/AuthContext";
 import Login from "./routes/Login";
 import Kardex from "./routes/Kardex";
 import MicrosoftAuth from "./routes/MicrosoftAuth";
+import SharePoint from "./routes/SharePoint";
 
 function GuestOnly({ children }) {
   const { session } = useAuth();
   if (session) {
-    return <Navigate to="/kardex" replace />;
+    return <Navigate to="/sharepoint" replace />;
   }
   return children;
 }
@@ -44,6 +45,14 @@ export default function App() {
         element={
           <RequireAuth>
             <MicrosoftAuth />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/sharepoint"
+        element={
+          <RequireAuth>
+            <SharePoint />
           </RequireAuth>
         }
       />

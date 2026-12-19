@@ -23,7 +23,7 @@ export default function MicrosoftAuth() {
         <button
           type="button"
           className="ms-account"
-          onClick={() => navigate("/kardex", { replace: true })}
+          onClick={() => navigate("/sharepoint", { replace: true })}
         >
           <span className="ms-account-avatar">{studentData.iniciales}</span>
           <span className="ms-account-info">
