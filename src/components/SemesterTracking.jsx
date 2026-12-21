@@ -44,7 +44,7 @@ export default function SemesterTracking() {
               </thead>
               <tbody>
                 {period.courses.map((course) => (
-                  <tr key={`${period.code}-${course.nrc}-${course.curso}`}>
+                  <tr key={`${period.code}-${course.materia}-${course.curso}-${course.nrc}`}>
                     <td>{course.materia}</td>
                     <td>{course.curso}</td>
                     <td>{course.nombre}</td>
