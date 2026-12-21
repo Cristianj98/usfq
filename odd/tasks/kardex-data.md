@@ -22,4 +22,4 @@ The user pasted the full "Kárdex académico" page: 111 malla subjects across 15
 - `SemesterTracking` row keys now include `materia` to avoid duplicate React keys when NRCs are empty.
 
 ## Commit
-Pending.
+- `fde2b66fd23c9d69d6abd65eb47e7540f7011a2d` — `feat(kardex): replace academic data with the declared planning record`
