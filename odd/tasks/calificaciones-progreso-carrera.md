@@ -69,4 +69,4 @@ Complete.
 - No test runner exists; SSR smoke and build are the verification of record.
 
 ## Next step
-Merge `feature/calificaciones-progreso-carrera` into `main` and push for Vercel deployment.
+Delivered on `main` (`547707a`); verify the Vercel production deployment.
