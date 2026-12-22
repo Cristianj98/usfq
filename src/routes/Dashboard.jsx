@@ -34,11 +34,11 @@ const academicServices = [
         label: "Ver Horario de Clases",
         href: "https://reportesbanner.usfq.edu.ec/",
       },
-      { id: "calificaciones", label: "Ver Calificaciones" },
+      { id: "calificaciones", label: "Ver Calificaciones", accion: "calificaciones" },
       {
         id: "progreso",
         label: "Progreso en 1ra y 2da Carrera",
-        href: "https://kardex-registro.usfq.edu.ec/login/capp",
+        accion: "progreso",
       },
       { id: "kardex", label: "Kárdex Académico", accion: "kardex" },
       { id: "estado-cuenta", label: "Estado de Cuenta" },
@@ -186,6 +186,14 @@ export default function Dashboard() {
   function handleAction(item) {
     if (item.accion === "kardex") {
       navigate("/kardex");
+      return;
+    }
+    if (item.accion === "calificaciones") {
+      navigate("/calificaciones");
+      return;
+    }
+    if (item.accion === "progreso") {
+      navigate("/progreso-carrera");
       return;
     }
     if (item.accion === "evaluacion") {

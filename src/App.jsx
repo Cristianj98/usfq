@@ -6,6 +6,8 @@ import MicrosoftAuth from "./routes/MicrosoftAuth";
 import SharePoint from "./routes/SharePoint";
 import DragonSpace from "./routes/DragonSpace";
 import Dashboard from "./routes/Dashboard";
+import Calificaciones from "./routes/Calificaciones";
+import ProgresoCarrera from "./routes/ProgresoCarrera";
 
 function GuestOnly({ children }) {
   const { session } = useAuth();
@@ -79,6 +81,22 @@ export default function App() {
         element={
           <RequireAuth>
             <Kardex />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/calificaciones"
+        element={
+          <RequireAuth>
+            <Calificaciones />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/progreso-carrera"
+        element={
+          <RequireAuth>
+            <ProgresoCarrera />
           </RequireAuth>
         }
       />
