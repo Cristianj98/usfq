@@ -69,6 +69,31 @@ Checklist:
 - [x] T8 Update `src/routes/Calificaciones.jsx` for the per-term data shape. Route: same writer. Evidence: select maps `terms` by `code`, courses and `gpaDetails` follow the selected term, expanded row resets on term change.
 - [x] T9 Verify build, aligned data counts (15 terms, 111 CAPP rows, 68/43/0, total 178.00, 61.26/38.74/0.00), identity grep, SSR smoke. Route: inline bounded verification + parent spot check. Evidence: build `✓ built in 1.07s`; node cross-check PASS against kardex; SSR smoke passed; identity and stale-capture greps clean.
 
+## Follow-up 2 — client table for Primer Semestre 2025-2026 only (user request)
+User supplied the client's 9-row table and asked that it appear in `/calificaciones` under period "Primer Semestre 2025-2026", and that only that period appear in Ver Calificaciones.
+
+Table (MATERIA | TÍTULO DEL CURSO | CALIFICACIÓN APROBADA | CALIFICACIÓN OBTENIDA | NRC | CRÉDITOS):
+- ODT 3301, 1 | Clínica integral 1 | B | A | 9360 | 1.00
+- ODT 3102, 2 | Oclusión 1 | B | A | 8561 | 1.00
+- ODT 3122, 2 | Estética dental | B | A | 0972 | 1.00
+- ODT 3347, 1 | Medicina interna | B | B | 5610 | 3.00
+- ODT 3904, 2 | Clínica de Operatoria 1 | B | A | 4430 | 2.00
+- ODT 4006, 1 | Emergencias de endodoncia 1 | B | B | 2172 | 2.00
+- ODT 3208, 1 | Clínica de Periodoncia 1 | B | A | 6601 | 2.00
+- ODT 3502, 1 | Cirugía y Traumatología oral | B | B | 8719 | 1.00
+- ODT 3673, 2 | Clínica de diagnóstico | B | A | 7439 | 2.00
+
+Decisions:
+- Keep established demo identity María Jose Barona Marcial / 00336816 and existing header, breadcrumb, PGA/Currículo carousel, nivel select and footer; only the grades table data and period list change.
+- `gradesData.js`: single term `{ code: "202510", label: "Primer Semestre 2025-2026" }` (only option in Periodo select, defaultTermCode "202510"), with 9 courses carrying the table values; keep PGA summary types (`—`, `3.23`, `0.00`, `3.23`) and period `gpaDetails` from kardex `periodTotals` 202510 (15.00/15.00/—/85.00/82.00/—; credits sum matches 15.00).
+- `Calificaciones.jsx`: replace the course accordion with a responsive table with columns MATERIA | TÍTULO DEL CURSO | CALIFICACIÓN APROBADA | CALIFICACIÓN OBTENIDA | NRC | CRÉDITOS; keep "Trabajo del curso" heading, search (filters by subject/title), empty message and footer; remove accordion state.
+- `ProgresoCarrera.jsx` and `cappData.js` stay kardex-aligned, untouched.
+
+Checklist:
+- [x] T10 Rebuild `src/data/gradesData.js` with only the 2025-2026 period and 9 table rows. Evidence: 1 term `202510` labeled `Primer Semestre 2025-2026`, 9 exact rows, credits 15.00, GPA summary unchanged.
+- [x] T11 Render the 6-column table in `src/routes/Calificaciones.jsx` and style under `.cg-` in `src/styles/custom.css` if needed. Evidence: responsive Bootstrap table with exact headers; `.cg-table` scoped block added; accordion state removed.
+- [x] T12 Verify build, single option "Primer Semestre 2025-2026", 9 rows exact values, no other terms, identity grep, SSR smoke. Evidence: `npm run build` OK `✓ built in 1.12s`; node data check PASS; SSR smoke 9 rows/headers/single term/pass; identity clean.
+
 ## Progress
 Follow-up 1 complete:
 
@@ -90,5 +115,12 @@ Follow-up 1 complete:
 - Stale capture data grep (`Historia del Arte 2`, `MED 2011`, `42.74%`, `17.09%`, `40.17%`) in the new routes/data: no matches. (`108.00` in gradesData is legitimate kardex periodTotals cumulative hours for 202530, not the old CAPP total.)
 - Parent SSR smoke render: Calificaciones default term courses 9 + all 15 term options + GPA values; CAPP 111 badges, progress `111/68/61.26%/43/38.74%/0/0.00%`, total `178.00`, no capture-only groups, no identity leak.
 
+### Follow-up 2 verification
+- `npm run build`: `✓ 56 modules transformed`, `dist/assets/index-XN4KAAe9.css 260.86 kB`, `dist/assets/index-D0Mq44Gn.js 392.01 kB`, `✓ built in 1.12s`.
+- Node data check: `DATA PASS: 1 term (202510) Primer Semestre 2025-2026, 9 rows exact, credits 15.00`.
+- Identity grep clean; no old kardex terms/courses or accordion leftovers in `gradesData.js` / `Calificaciones.jsx`.
+- Parent SSR smoke render: single Periodo option `Primer Semestre 2025-2026`, 9-row 6-column table with exact headers and rows, title/search/GPA unchanged, no other periods, no captured identity leak.
+- `ProgresoCarrera.jsx` and `cappData.js` untouched.
+
 ## Next step
-Commit alignment on `fix/alinear-kardex-calificaciones-progreso`, merge to `main`, and push for Vercel.
+Commit follow-up 2 on `fix/calificaciones-periodo-2025-2026`, merge to `main`, push for Vercel.
