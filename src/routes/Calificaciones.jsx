@@ -63,7 +63,7 @@ export default function Calificaciones() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
-  const [term, setTerm] = useState(gradesData.selectedTerm);
+  const [term, setTerm] = useState(gradesData.defaultTermCode);
   const [level, setLevel] = useState(gradesData.selectedLevel);
   const [slide, setSlide] = useState(0);
   const [details, setDetails] = useState(null); // "gpa" | "curriculum" | null
@@ -81,17 +81,23 @@ export default function Calificaciones() {
     setUserOpen(false);
   }
 
+  // Selected term object (falls back to the first term on unknown codes).
+  const selectedTerm = useMemo(
+    () => gradesData.terms.find((option) => option.code === term) ?? gradesData.terms[0],
+    [term],
+  );
+
   const filteredCourses = useMemo(() => {
     const needle = normalize(query.trim());
     if (!needle) {
-      return gradesData.courses;
+      return selectedTerm.courses;
     }
-    return gradesData.courses.filter(
+    return selectedTerm.courses.filter(
       (course) =>
         normalize(course.title).includes(needle) ||
         normalize(course.subjectCode).includes(needle),
     );
-  }, [query]);
+  }, [query, selectedTerm]);
 
   const isGpaSlide = slide === 0;
 
@@ -240,11 +246,14 @@ export default function Calificaciones() {
               id="cg-term"
               className="cg-select"
               value={term}
-              onChange={(event) => setTerm(event.target.value)}
+              onChange={(event) => {
+                setTerm(event.target.value);
+                setExpandedId(null);
+              }}
             >
               {gradesData.terms.map((option) => (
-                <option key={option} value={option}>
-                  {option}
+                <option key={option.code} value={option.code}>
+                  {option.label}
                 </option>
               ))}
             </select>
@@ -422,7 +431,7 @@ export default function Calificaciones() {
           }
         >
           <h3 className="cg-modal-subtitle">Periodo seleccionado</h3>
-          <DetailRows rows={gradesData.gpaSummary.selectedTermDetails} />
+          <DetailRows rows={selectedTerm.gpaDetails} />
           <h3 className="cg-modal-subtitle">Resumen del PGA</h3>
           <DetailRows
             rows={gradesData.gpaSummary.types.map((type) => ({
