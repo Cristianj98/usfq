@@ -68,7 +68,6 @@ export default function Calificaciones() {
   const [slide, setSlide] = useState(0);
   const [details, setDetails] = useState(null); // "gpa" | "curriculum" | null
   const [query, setQuery] = useState("");
-  const [expandedId, setExpandedId] = useState(null);
 
   function handleLogout() {
     logout();
@@ -246,10 +245,7 @@ export default function Calificaciones() {
               id="cg-term"
               className="cg-select"
               value={term}
-              onChange={(event) => {
-                setTerm(event.target.value);
-                setExpandedId(null);
-              }}
+              onChange={(event) => setTerm(event.target.value)}
             >
               {gradesData.terms.map((option) => (
                 <option key={option.code} value={option.code}>
@@ -343,71 +339,39 @@ export default function Calificaciones() {
           />
         </div>
 
+        {/* Responsive grades table replacing the former course accordion. */}
         {filteredCourses.length === 0 ? (
           <p className="cg-empty">No se encontró el trabajo del curso.</p>
         ) : (
-          <div className="cg-courses">
-            {filteredCourses.map((course) => {
-              const expanded = expandedId === course.id;
-              const detailsId = `cg-details-${course.id}`;
-              return (
-                <div className="cg-course" key={course.id}>
-                  <button
-                    type="button"
-                    className="cg-course-toggle"
-                    aria-expanded={expanded}
-                    aria-controls={detailsId}
-                    onClick={() =>
-                      setExpandedId(expanded ? null : course.id)
-                    }
-                  >
-                    <i
-                      className="fa-solid fa-chevron-right cg-course-arrow"
-                      aria-hidden="true"
-                    ></i>
-                    <span className="cg-course-title">{course.title}</span>
-                    <span className="cg-course-code">{course.subjectCode}</span>
-                    <span className="cg-course-hours">
-                      Horas intentadas: {course.hoursAttempted}
-                    </span>
-                    <span className="cg-grade">
-                      <span className="cg-grade-circle">{course.finalGrade}</span>
-                      <span className="cg-grade-label">Calificación final</span>
-                    </span>
-                  </button>
-
-                  {expanded ? (
-                    <div className="cg-course-details" id={detailsId}>
-                      <DetailRows
-                        rows={[
-                          {
-                            label: "Calificación parcial",
-                            value: course.midtermGrade,
-                          },
-                          { label: "Campus", value: course.campus },
-                          {
-                            label: "Horas ganadas",
-                            value: course.hoursEarned,
-                          },
-                          { label: "Horas del PGA", value: course.gpaHours },
-                          {
-                            label: "Puntos de calidad",
-                            value: course.qualityPoints,
-                          },
-                          { label: "NRC", value: course.nrc },
-                          { label: "Periodo", value: course.period },
-                          { label: "Nivel", value: course.level },
-                          {
-                            label: "Comentarios detallados de la calificación",
-                            value: course.comments,
-                          },
-                        ]}
-                      />
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
+          <div className="table-responsive">
+            <table className="table table-hover align-middle cg-table">
+              <thead>
+                <tr>
+                  <th scope="col">MATERIA</th>
+                  <th scope="col">TÍTULO DEL CURSO</th>
+                  <th scope="col" className="text-center">
+                    CALIFICACIÓN APROBADA
+                  </th>
+                  <th scope="col" className="text-center">
+                    CALIFICACIÓN OBTENIDA
+                  </th>
+                  <th scope="col" className="text-center">NRC</th>
+                  <th scope="col" className="text-center">CRÉDITOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredCourses.map((course) => (
+                  <tr key={course.id}>
+                    <td>{course.subjectCode}</td>
+                    <td>{course.title}</td>
+                    <td className="text-center">{course.approvedGrade}</td>
+                    <td className="text-center">{course.finalGrade}</td>
+                    <td className="text-center">{course.nrc}</td>
+                    <td className="text-center">{course.creditos}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </main>

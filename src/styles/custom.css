@@ -2384,6 +2384,19 @@ body {
   margin-top: 0;
 }
 
+/* Grades table (Bootstrap .table base, scoped tweaks only). */
+.cg-table {
+  font-size: 0.875rem;
+  --bs-table-accent-bg: transparent;
+}
+
+.cg-table > thead > tr > th {
+  border-bottom-width: 1px;
+  white-space: nowrap;
+  font-weight: 600;
+  color: #201f1e;
+}
+
 /* ---------- Resultados de Evaluación CAPP (/progreso-carrera) ---------- */
 
 .capp-page .bg-beige {
