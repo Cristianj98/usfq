@@ -54,8 +54,23 @@ The user wants the academic portal replica to cover the two academic links stude
 - Both pages block unauthenticated access and logout returns to `/login`.
 - `npm run build` succeeds and `src/` contains no captured student name.
 
+## Follow-up 1 — align both screens with `kardexData.js` (user request)
+The first delivery baked the captured HTML data (with identity replaced). The user asked to align all data to the existing academic kardex record (`src/data/kardexData.js`, 111 courses, 68 approved, 43 pending, 15 periods, declared GPA 3.23, total 178.00 credits).
+
+Decisions:
+- `gradesData.js`: 15 terms from `kardexData.periods`; per-term courses use kardex `materia/curso/nombre/nota/pending/nrc/creditos`; subject code `MATERIA CURSO, créditos`; final grade = kardex `nota` (`*` for pending); partial grade, quality points, detailed comments unavailable → `—` or empty. Default term `202310`. PGA summary: Periodo seleccionado `—` (kardex periodTotals gpaSem), Institucional `3.23`, Transferencia `0.00`, Global `3.23` (from kardex `summary`). Period modal details use `periodTotals` (intentadosSem, aprobadosSem, gpaSem, acumulados).
+- `cappData.js`: 15 groups named by kardex period title; 111 rows from kardex periods/courses; status: kardex `pending` → `info` / "En progreso", otherwise `success` / "Cumple" (project `curriculumScreensData` treats `*` pending as "En Progreso"); `nota` = kardex `nota`; `notaRequerida` unavailable → empty; credits from kardex `courses.creditos`; total `178.00`; progress: 111 requisitos, 68 aprobados 61.26%, 43 en progreso 38.74%, 0 faltantes 0.00%. Capture-only groups ELECTIVAS/OPTATIVAS and REQUISITOS DE GRADO dropped (not in kardex). Execution metadata (1ODT, CAPP 57, 04-DIC-2026 08:46:26, 202610) stays as CAPP run metadata.
+- `Calificaciones.jsx`: period select drives `terms` from kardex data; courses and PGA period modal details come from the selected term; reset expanded row on term change.
+- `ProgresoCarrera.jsx` unchanged (data shape preserved; empty notaRequerida renders empty).
+
+Checklist:
+- [x] T6 Rebuild `src/data/gradesData.js` from `kardexData.js`. Route: delegated writer. Evidence: uncommitted writer work verified; 15 terms, 111 courses, default `202310` with 9 courses, GPA `—/3.23/0.00/3.23`.
+- [x] T7 Rebuild `src/data/cappData.js` from `kardexData.js`. Route: same writer. Evidence: 15 groups, 111 rows, 68 success / 43 info / 0 danger, total `178.00`, progress `61.26% / 38.74% / 0.00%`; `ProgresoCarrera.jsx` untouched.
+- [x] T8 Update `src/routes/Calificaciones.jsx` for the per-term data shape. Route: same writer. Evidence: select maps `terms` by `code`, courses and `gpaDetails` follow the selected term, expanded row resets on term change.
+- [x] T9 Verify build, aligned data counts (15 terms, 111 CAPP rows, 68/43/0, total 178.00, 61.26/38.74/0.00), identity grep, SSR smoke. Route: inline bounded verification + parent spot check. Evidence: build `✓ built in 1.07s`; node cross-check PASS against kardex; SSR smoke passed; identity and stale-capture greps clean.
+
 ## Progress
-Complete.
+Follow-up 1 complete:
 
 - T1 data baked in `e232a7a`: 9 courses; 17 CAPP groups, 117 rows (50 Cumple / 20 En progreso / 47 No cumple), total 108.00.
 - T2–T4 implemented in `35baa9c` by one bounded writer: `Calificaciones.jsx` (Banner header, breadcrumb, Periodo/Nivel selects, PGA/Currículo carousel with "Ver detalles" modals, accent-insensitive search, 9-course accordion, footer), `ProgresoCarrera.jsx` (dark `bg-negro-escamas` navbar with initials avatar and Salir, beige filter bar with Tipo de CAPP and Cursos faltantes, Segunda Carrera modal "La información del alumno no existe." resetting to Primera Carrera on close, student/execution details, SVG donut 117/50-42.74%/20-17.09%/47-40.17%, ODONTOLOGÍA table with 17 groups and 117 rows, Total 108.00, warning, dynamic Spanish date footer), Dashboard links `/calificaciones` and `/progreso-carrera`, `RequireAuth` routes in `App.jsx`, scoped `.cg-`/`.capp-` CSS.
@@ -68,5 +83,12 @@ Complete.
 - Parent SSR smoke render of both routes (react-dom/server, localStorage session mocked): title, GPA values, curriculum data (slide 2), 9 course titles, search placeholder, CAPP navbar/student/execution/progress values, 17 groups, 117 status badges, Total 108.00, warning, date footer, CAPP select options and donut all present; no captured identity leak.
 - No test runner exists; SSR smoke and build are the verification of record.
 
+### Follow-up 1 verification
+- `npm run build`: `✓ 56 modules transformed`, `dist/assets/index-CZ93vh3N.css 260.70 kB`, `dist/assets/index-CUQY4K7m.js 427.78 kB`, `✓ built in 1.07s`.
+- Node cross-check against `kardexData.js`: `DATA PASS: 15 terms, 111 courses, 15 groups, 111 rows, 68 43 0 total 178.00`; every term course and CAPP row matches kardex nota/period/credits/title/pending; default term 202310 has 9 courses.
+- `grep -rn "Eimy\|smanyau" src`: no matches.
+- Stale capture data grep (`Historia del Arte 2`, `MED 2011`, `42.74%`, `17.09%`, `40.17%`) in the new routes/data: no matches. (`108.00` in gradesData is legitimate kardex periodTotals cumulative hours for 202530, not the old CAPP total.)
+- Parent SSR smoke render: Calificaciones default term courses 9 + all 15 term options + GPA values; CAPP 111 badges, progress `111/68/61.26%/43/38.74%/0/0.00%`, total `178.00`, no capture-only groups, no identity leak.
+
 ## Next step
-Delivered on `main` (`547707a`); verify the Vercel production deployment.
+Commit alignment on `fix/alinear-kardex-calificaciones-progreso`, merge to `main`, and push for Vercel.
